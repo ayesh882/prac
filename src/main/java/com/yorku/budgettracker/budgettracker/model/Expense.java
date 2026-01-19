@@ -1,6 +1,9 @@
 package com.yorku.budgettracker.budgettracker.model;
 import jakarta.persistence.*;
 import java.time.LocalDate;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 @Entity
 public class Expense {
@@ -8,20 +11,24 @@ public class Expense {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private long id;
 	
-	private String category; // ex: tuition, textbooks, rent
+	@NotBlank(message = "category is required")
+	private String category; // e.g.: tuition, textbooks, rent
 	
 	private String description; 
 	
-	private float amount;
+	@Positive(message = "Amount must be Positive")
+	private double amount;
 	
+	@NotNull(message = "Date is required")
 	private LocalDate date;
-
+	
+	@NotBlank(message = "Academic term is required")
     private String academicTerm; // e.g., Fall 2026
     
     // Constructors, getters, setters
     public Expense() {}
     
-    public Expense(String category, String description, float amount, LocalDate date, String academicTerm) {
+    public Expense(String category, String description, double amount, LocalDate date, String academicTerm) {
     	this.category = category;
     	this.description = description;
     	this.amount = amount;
@@ -29,7 +36,7 @@ public class Expense {
     	this.academicTerm = academicTerm;
     }
     
-    public void setAmount(float amount1) {
+    public void setAmount(double amount1) {
     	this.amount = amount1;
     }
     
@@ -49,7 +56,7 @@ public class Expense {
     	this.academicTerm = academicTerm1;
     }
     
-    public float getAmount() {
+    public double getAmount() {
     	return this.amount;
     }
     
